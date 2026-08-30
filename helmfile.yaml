@@ -1,0 +1,14 @@
+releases:
+  - name: shumoku
+    namespace: shumoku
+    createNamespace: true
+    chart: oci://ghcr.io/konoe-akitoshi/charts/shumoku
+    version: 0.1.6-beta.4
+    wait: true
+    timeout: 300
+    values:
+      - auth:
+          existingSecret: shumoku-admin
+        persistence:
+          enabled: true
+          size: 1Gi

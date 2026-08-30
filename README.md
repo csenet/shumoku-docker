@@ -16,6 +16,10 @@ Shumoku はネットワークトポロジ可視化サーバーです。Zabbix / 
 
 Linux / macOS / Windows(WSL2)、amd64 / arm64 どれでも動きます。
 
+Kubernetesへデプロイする場合は、同梱の `helmfile.yaml` と公式OCI Helm Chartを
+使用できます。必要条件と初回管理者Secretを含む手順は
+[docs/helmfile.md](docs/helmfile.md)を参照してください。
+
 ## クイックスタート
 
 ```bash
@@ -101,6 +105,7 @@ make update
 
 ## ドキュメント
 
+- [docs/helmfile.md](docs/helmfile.md) — KubernetesへのHelmfileデプロイ
 - [docs/environment-variables.md](docs/environment-variables.md) — 環境変数リファレンス
 - [docs/reverse-proxy.md](docs/reverse-proxy.md) — TLS 終端（Caddy / nginx / Traefik）
 - [docs/backup-restore.md](docs/backup-restore.md) — バックアップと Litestream
