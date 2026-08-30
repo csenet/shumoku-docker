@@ -1,0 +1,22 @@
+# Optional Shumoku Server config file.
+#
+# Everything here can also be set with environment variables (which take
+# precedence). You only need this file for settings that have no env var, or
+# if you prefer keeping configuration in version control.
+#
+# To use it:
+#   1. cp configuration/config.example.yaml configuration/config.yaml
+#   2. uncomment the ./configuration mount in docker-compose.override.yml
+#   3. set SHUMOKU_CONFIG=/config/config.yaml in env/shumoku.env
+#
+# `${VAR}` is expanded from the container environment, so secrets can stay out
+# of this file:
+#     token: ${ZABBIX_TOKEN}
+
+server:
+  port: 8080
+  host: 0.0.0.0
+  dataDir: /data
+  # pollInterval: 5000
+  # backgroundPollInterval: 60000
+  # concurrencyLimit: 5

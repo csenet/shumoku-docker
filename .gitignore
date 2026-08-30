@@ -1,0 +1,21 @@
+# Local compose-level settings (copy from .env.example)
+.env
+
+# Structural overrides (copy from docker-compose.override.yml.example)
+docker-compose.override.yml
+
+# Bootstrap administrator secret — never commit
+.shumoku/
+*.password
+
+# Local backups
+backups/
+*.tgz
+
+# Optional local config with credentials
+configuration/config.yaml
+configuration/plugins.yaml
+litestream.yml
+Caddyfile
+
+.DS_Store
