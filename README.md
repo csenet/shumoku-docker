@@ -19,7 +19,7 @@ Linux / macOS / Windows(WSL2)、amd64 / arm64 どれでも動きます。
 ## クイックスタート
 
 ```bash
-git clone https://github.com/konoe-akitoshi/shumoku-docker.git
+git clone https://github.com/csenet/shumoku-docker.git
 cd shumoku-docker
 
 cp .env.example .env          # 任意（既定値のままでも動きます）
@@ -118,7 +118,7 @@ Shumoku 本体の使い方（トポロジ定義、データソース、API）は
   リバースプロキシやバックアップの手順を足したものです。
 - **アプリのバグや機能要望は本体リポジトリへ**:
   https://github.com/konoe-akitoshi/shumoku/issues
-- compose / 環境変数まわりの問題はこのリポジトリの Issue へどうぞ。
+- compose / 環境変数まわりの問題はこのリポジトリ（`csenet/shumoku-docker`）の Issue へどうぞ。
 
 ## ライセンス
 
