@@ -1,0 +1,11 @@
+{
+    admin off
+    auto_https off
+}
+:8080 {
+    # oauth2-proxy has authenticated this request and overwritten the groups.
+    # Every authenticated user gets viewer; explicit organization grants win.
+    reverse_proxy shumoku:8080 {
+        header_up X-Forwarded-Groups "{http.request.header.X-Forwarded-Groups},shumoku-authenticated"
+    }
+}

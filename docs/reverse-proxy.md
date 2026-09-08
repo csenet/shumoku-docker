@@ -101,3 +101,9 @@ Traefik は WebSocket を透過するので追加設定は不要ですが、同�
 
 Shumoku はルートパス配信を前提にしています。`https://example.com/shumoku/` の
 ような配置は現状サポートされていません。サブドメインを使ってください。
+
+## GitHub / OIDC でログインする場合
+
+TLS 終端に加えて認証プロキシを使う手順は [SSO 設定](sso.md)を参照してください。
+同梱サンプルは Dex と oauth2-proxy を使い、未認証ヘッダーの除去と
+Organization / Team による Shumoku ロールの割当を扱います。

@@ -1,0 +1,17 @@
+shumoku.example.com {
+    # The pinned upstream Home page calls an admin-only API for viewers.
+    @home path /
+    redir @home /topologies 302
+    handle /dex/* {
+        reverse_proxy dex:5556
+    }
+    handle {
+        reverse_proxy oauth2-proxy:4180 {
+            header_up -X-Forwarded-User
+            header_up -X-Forwarded-Email
+            header_up -X-Forwarded-Groups
+            header_up -X-Forwarded-Preferred-Username
+            header_up -X-Auth-Request-*
+        }
+    }
+}

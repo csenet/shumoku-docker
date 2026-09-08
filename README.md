@@ -9,6 +9,12 @@
 Shumoku はネットワークトポロジ可視化サーバーです。Zabbix / Prometheus / NetBox
 などをデータソースにして、機器とリンクの構成図をブラウザで見られるようにします。
 
+## GitHub SSO
+
+[公開デモ](https://demo.shumoku.dev/)は GitHub アカウントでログインできます。
+自分の環境に導入する場合は、[SSO 設定手順](docs/sso.md)を参照してください。
+Dex・oauth2-proxy の設定例と、Organization / Team に応じたロール割当を掲載しています。
+
 ## 必要なもの
 
 - Docker Engine 24 以降（`docker compose` v2 を含む）
@@ -104,6 +110,8 @@ make update
 起動時に自動適用されます。**スキーマ変更を伴う更新の前にはバックアップを。**
 
 ## ドキュメント
+
+- [docs/sso.md](docs/sso.md) — GitHub SSO と Organization / Team による権限設定
 
 - [docs/helmfile.md](docs/helmfile.md) — KubernetesへのHelmfileデプロイ
 - [docs/environment-variables.md](docs/environment-variables.md) — 環境変数リファレンス

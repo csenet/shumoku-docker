@@ -1,0 +1,77 @@
+# Copy to docker-compose.override.yml after following docs/sso.md.
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    depends_on: [oauth2-proxy]
+    volumes:
+      - ./configuration/sso/Caddyfile:/etc/caddy/Caddyfile:ro
+      - sso-caddy-data:/data
+      - sso-caddy-config:/config
+  shumoku:
+    image: ${SHUMOKU_SSO_IMAGE:?Set an SSO-capable image in .env}
+    ports: !reset []
+    networks: [sso-upstream]
+    environment:
+      SHUMOKU_PROXY_AUTH_ENABLED: "true"
+      SHUMOKU_PROXY_AUTH_USER_HEADER: X-Forwarded-User
+      SHUMOKU_PROXY_AUTH_EMAIL_HEADER: X-Forwarded-Email
+      SHUMOKU_PROXY_AUTH_DEFAULT_ROLE: viewer
+  oauth2-proxy:
+    image: quay.io/oauth2-proxy/oauth2-proxy:v7.15.0
+    restart: unless-stopped
+    command:
+      - --http-address=0.0.0.0:4180
+      - --provider=oidc
+      - --provider-display-name=GitHub
+      - --oidc-issuer-url=https://shumoku.example.com/dex
+      - --skip-oidc-discovery=true
+      - --login-url=https://shumoku.example.com/dex/auth
+      - --redeem-url=http://dex:5556/dex/token
+      - --oidc-jwks-url=http://dex:5556/dex/keys
+      - --redirect-url=https://shumoku.example.com/oauth2/callback
+      - --client-id=shumoku
+      - --scope=openid profile email
+      - --code-challenge-method=S256
+      - --email-domain=*
+      - --upstream=http://identity-headers:8080/
+      - --pass-user-headers=true
+      - --skip-auth-strip-headers=false
+      - --pass-basic-auth=false
+      - --pass-access-token=false
+      - --cookie-secure=true
+      - --cookie-samesite=lax
+      - --cookie-name=__Host-shumoku_sso
+      - --cookie-expire=8h
+      - --cookie-refresh=1h
+      - --reverse-proxy=true
+      - --skip-provider-button=true
+      - --standard-logging=false
+      - --request-logging=false
+      - --auth-logging=false
+    env_file: [./configuration/sso/.proxy.env]
+    networks: [default]
+    depends_on: [dex, identity-headers]
+  identity-headers:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    volumes:
+      - ./configuration/sso/identity-headers.Caddyfile:/etc/caddy/Caddyfile:ro
+    networks: [default, sso-upstream]
+    depends_on: [shumoku]
+  dex:
+    image: ghcr.io/dexidp/dex:v2.41.1
+    restart: unless-stopped
+    command: [dex, serve, /etc/dex/config.yaml]
+    env_file: [./configuration/sso/.dex.env]
+    volumes:
+      - ./configuration/sso/dex.yaml:/etc/dex/config.yaml:ro
+      - dex-data:/var/dex
+    networks: [default]
+networks:
+  sso-upstream: {}
+volumes:
+  dex-data: {}
+  sso-caddy-data: {}
+  sso-caddy-config: {}
