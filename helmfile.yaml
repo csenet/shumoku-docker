@@ -6,9 +6,13 @@ releases:
     version: 0.1.6-beta.4
     wait: true
     timeout: 300
+    # Local overrides are optional; retain the existing Secret workflow by default.
+    missingFileHandler: Warn
     values:
       - auth:
           existingSecret: shumoku-admin
+          passwordKey: admin-password
         persistence:
           enabled: true
           size: 1Gi
+      - values.local.yaml
