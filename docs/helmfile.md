@@ -37,8 +37,47 @@ kubectl -n shumoku create secret generic shumoku-admin \
   --dry-run=client -o yaml | kubectl apply -f -
 ```
 
-Secretやパスワード本体を `helmfile.yaml` やvaluesファイルへ書かないでください。
-Helmfileには既存Secretの名前だけを渡しています。
+この既存Secret方式では、パスワード本体を `helmfile.yaml` やvaluesファイルへ書かず、
+Secretの名前とキー（`auth.passwordKey: admin-password`）だけを渡します。
+
+### valuesで初期パスワードを指定する場合
+
+Secretを事前作成する代わりに、ローカルのvaluesファイルから初期管理者パスワードを
+渡すこともできます。この方式では、上記の `make secret` とSecret作成は不要です。
+
+```bash
+cp values.local.yaml.example values.local.yaml
+chmod 600 values.local.yaml
+```
+
+`values.local.yaml` の `SHUMOKU_BOOTSTRAP_ADMIN_PASSWORD` の `value` に、
+8文字以上の初期パスワードを文字列として設定してください。
+
+```yaml
+auth:
+  existingSecret: ""
+env:
+  - name: SHUMOKU_BOOTSTRAP_ADMIN_PASSWORD
+    value: "" # ここに初期パスワードを設定
+```
+
+Helmfileは `values.local.yaml` を既定のvaluesの後に読み込みます。
+`auth.existingSecret: ""` は、既定のSecretマウントと
+`SHUMOKU_BOOTSTRAP_ADMIN_PASSWORD_FILE` の設定を無効にします。
+ファイル入力と環境変数入力は併用できないため、この上書きも必要です。
+
+`values.local.yaml` はGitの追跡対象外です。ただし、指定したパスワードはHelmの
+リリース情報と生成されたDeploymentの環境変数に保存されます。
+`helmfile template` の出力にも含まれるため、共有ログや資料には載せないでください。
+値をHelmで保持したくない場合は、既定の既存Secret方式を使ってください。
+
+この指定は初回起動時だけ有効です。管理者設定済みのDBでは、valuesの変更や
+`helmfile sync` によって既存パスワードは変更されません。
+
+ローカルvaluesファイルがない場合は警告を出してスキップし、既定の
+`shumoku-admin` Secretを参照します。
+
+### 配備
 
 レンダリング結果を確認してから同期します。
 
@@ -66,7 +105,8 @@ kubectl -n shumoku port-forward service/shumoku 8080:8080
 ```
 
 別のターミナルまたはブラウザで `http://localhost:8080/login` を開き、ユーザー
-`admin` と `make secret` で生成したパスワードを使ってログインします。
+`admin` と、Secret方式なら `make secret` で生成したパスワード、values方式なら
+`values.local.yaml` に指定したパスワードを使ってログインします。
 
 管理者がDBに作成された後はSecretの値を変更してもパスワードは変わりません。
 パスワード変更はWeb UIから行ってください。

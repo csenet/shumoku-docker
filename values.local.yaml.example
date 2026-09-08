@@ -1,0 +1,10 @@
+# Optional Helm values. Copy to values.local.yaml (gitignored) and edit locally.
+# Used only when initializing an unconfigured database, not for password rotation.
+auth:
+  # Disable the default Secret-file input when supplying the password via env.
+  existingSecret: ""
+
+env:
+  - name: SHUMOKU_BOOTSTRAP_ADMIN_PASSWORD
+    # Set a password of at least 8 characters before deploying.
+    value: ""

@@ -1,6 +1,9 @@
 # Local compose-level settings (copy from .env.example)
 .env
 
+# Local Helm values may contain the bootstrap administrator password
+values.local.yaml
+
 # Structural overrides (copy from docker-compose.override.yml.example)
 docker-compose.override.yml
 

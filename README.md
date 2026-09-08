@@ -20,6 +20,9 @@ Kubernetesへデプロイする場合は、同梱の `helmfile.yaml` と公式OC
 使用できます。必要条件と初回管理者Secretを含む手順は
 [docs/helmfile.md](docs/helmfile.md)を参照してください。
 
+初期管理者パスワードは、既存Secretのほか、`values.local.yaml.example` をコピーした
+ローカルのHelm valuesからも指定できます。設定済みの管理者パスワードは更新しません。
+
 ## クイックスタート
 
 ```bash
